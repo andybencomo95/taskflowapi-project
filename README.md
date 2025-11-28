@@ -2,22 +2,6 @@
 
 Production-ready collaborative task management API with real-time notifications, JWT auth, Swagger docs, and Dockerized runtime.
 
-## Architecture
-
-```mermaid
-flowchart LR
-    Client[Client] -->|HTTP| Gateway[API Gateway (Express)]
-    Gateway <-->|ORM| DB[(SQLite)]
-    Gateway <-->|WebSocket| WS[Socket.IO]
-    subgraph Auth[Auth Flow]
-      Login[Login/Register] --> JWT[JWT Issue]
-      JWT --> Access[Access Token 1h]
-      JWT --> Refresh[Refresh Token 7d]
-      Access -->|Bearer| Gateway
-      Refresh -->|/auth/refresh| Gateway
-    end
-```
-
 ### Swagger UI
 
 ## Testing Metrics
