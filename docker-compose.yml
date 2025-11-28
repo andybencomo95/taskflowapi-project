@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  taskflow-api:
+    build: .
+    container_name: taskflow-api
+    environment:
+      - NODE_ENV=production
+      - JWT_SECRET=${JWT_SECRET}
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
